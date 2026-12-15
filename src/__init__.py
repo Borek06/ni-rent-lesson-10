@@ -46,4 +46,6 @@ Authors
 ------
 Łukasz Kułacz - initial implementation, testing, documentation
 
+Borys Rosada - debugging, profiling, documentation improvements
+
 """

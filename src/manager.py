@@ -19,9 +19,16 @@ from src.models import (
 
 
 class Manager:
-    """
-    Manager class responsible for loading data and providing methods
-    to manage apartments, tenants, transfers, bills, and apartment events.
+    """Manage apartments, tenants, transfers, bills, and events.
+
+    Attributes:
+        parameters (Parameters): Configuration of the manager.
+        apartments (dict): Dictionary of apartments.
+        tenants (dict): Dictionary of tenants.
+        transfers (list): List of financial transfers.
+        bills (list): List of apartment bills.
+        tenants_blacklist (list): List of blacklisted tenants.
+        apartment_events (list): List of apartment events.
     """
 
     def __init__(self, parameters: Parameters):
@@ -193,7 +200,14 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """Calculate the annual balance based on transfers and bills.
+
+        Args:
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+            float: The annual balance in PLN.
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
