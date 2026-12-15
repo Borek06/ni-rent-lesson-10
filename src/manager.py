@@ -209,11 +209,13 @@ class Manager:
             float: The annual balance in PLN.
 
         Example:
+            ```python
             >>> from src.manager import Manager
             >>> from src.models import Parameters
             >>> manager = Manager(Parameters())
             >>> balance = manager.get_annual_balance(year=2023)
             >>> print(balance)
+            ```
         """
         total_income = sum(
             transfer.amount_pln
